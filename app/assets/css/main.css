@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-earth-900 antialiased;
+    font-family: 'Source Sans 3', Georgia, serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    @apply text-earth-900;
+  }
+}
+
+@layer components {
+  /* Primary button - dark earth brown with cream text */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-cream-50
+           bg-earth-700 border-2 border-earth-800
+           rounded-rustic shadow-rustic
+           hover:bg-earth-600 
+           transform hover:-translate-y-0.5
+           transition-all duration-200 ease-out;
+  }
+
+  /* Secondary button - white/cream with dark text */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold
+           bg-cream-50 text-earth-800 border-2 border-cream-100
+           rounded-rustic shadow-rustic
+           hover:bg-cream-100 hover:border-cream-200
+           transform hover:-translate-y-0.5
+           transition-all duration-200 ease-out;
+  }
+
+  /* Outline button - transparent with visible border, for dark backgrounds */
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold
+           bg-transparent text-cream-50 border-2 border-cream-200
+           rounded-rustic backdrop-blur-sm
+           hover:bg-cream-50/10 hover:border-cream-50
+           transform hover:-translate-y-0.5
+           transition-all duration-200 ease-out;
+  }
+
+  /* Outline button variant for light backgrounds */
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold
+           bg-transparent text-earth-700 border-2 border-earth-300
+           rounded-rustic
+           hover:bg-earth-100 hover:border-earth-400
+           transform hover:-translate-y-0.5
+           transition-all duration-200 ease-out;
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-cream-50 border border-earth-200 rounded-rustic shadow-rustic;
+  }
+
+  .card-featured {
+    @apply bg-cream-50 border-2 border-rust-500 rounded-rustic shadow-rustic-lg;
+  }
+}
