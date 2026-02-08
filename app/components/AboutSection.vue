@@ -88,21 +88,7 @@
               </div>
             </div>
           </div>
-          
-          <!-- Floating badge -->
-          <div class="absolute -bottom-4 -left-4 card px-6 py-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-full bg-forest-500 flex items-center justify-center">
-                <svg class="w-6 h-6 text-cream-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <div>
-                <div class="text-earth-900 font-bold">USPPA Certified</div>
-                <div class="text-earth-500 text-sm">Training Facility</div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </div>
