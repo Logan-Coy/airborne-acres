@@ -1,5 +1,5 @@
 <template>
-  <section id="services" class="py-24 bg-earth-900">
+  <section id="services" class="py-32 bg-earth-900">
     <div class="section-container">
       <!-- Section Header -->
       <div class="text-center mb-16">
@@ -15,86 +15,78 @@
       <!-- Two Service Cards -->
       <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
         
-        <!-- Discovery Flight Card -->
+        <!-- Discovery Flight Card - Full Image Overlay Style -->
         <NuxtLink to="/tandem" class="group block">
-          <div class="bg-earth-800 rounded-rustic-lg overflow-hidden border border-earth-700 shadow-rustic hover:shadow-rustic-lg transition-all duration-300 hover:-translate-y-2 h-full">
-            <!-- Image -->
-            <div class="h-56 overflow-hidden relative">
-              <img 
-                src="/images/gallery-3.webp" 
-                alt="Tandem discovery flight" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-earth-900/60 to-transparent"></div>
-              <div class="absolute bottom-4 left-4">
-                <span class="inline-block px-3 py-1 bg-sky-500 text-cream-50 text-xs font-semibold rounded-full">
-                  No Experience Needed
-                </span>
-              </div>
-            </div>
+          <div class="service-card relative h-full min-h-[320px]">
+            <!-- Full Background Image -->
+            <img 
+              src="/images/gallery-3.webp" 
+              alt="Tandem discovery flight" 
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-earth-900 via-earth-900/70 to-earth-900/30"></div>
             
-            <!-- Content -->
-            <div class="p-6">
-              <div class="flex items-start justify-between mb-3">
-                <h3 class="text-xl font-bold text-cream-50">Tandem Discovery Flight</h3>
-                <div class="text-2xl font-bold text-sky-400">$200</div>
-              </div>
-              
-              <p class="text-cream-300 mb-4">
-                Experience the thrill of powered paragliding with a certified instructor. The perfect first step into the world of flight.
+            <!-- Content Overlay -->
+            <div class="absolute inset-0 p-6 flex flex-col justify-end">
+              <span class="inline-block px-3 py-1 bg-cream-50/20 backdrop-blur-sm text-cream-50 text-xs font-semibold rounded-full w-fit mb-3">
+                No Experience Needed
+              </span>
+              <h3 class="text-2xl font-bold text-cream-50 mb-2">Tandem Discovery Flight</h3>
+              <p class="text-cream-200 text-sm mb-4">
+                Experience the thrill of powered paragliding with a certified instructor.
               </p>
               
-              <div class="flex items-center text-sky-400 font-semibold group-hover:gap-3 transition-all">
-                Book Your Flight
-                <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+              <div class="flex items-center justify-between">
+                <div class="text-3xl font-bold text-sky-400">$200</div>
+                <div class="flex items-center text-cream-50 font-semibold">
+                  Book Now
+                  <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
         </NuxtLink>
 
-        <!-- Training Card -->
+        <!-- OPTION B: Full Image Overlay Card (Training) -->
         <NuxtLink to="/training" class="group block">
-          <div class="bg-earth-800 rounded-rustic-lg overflow-hidden border-2 border-rust-500 shadow-rustic hover:shadow-rustic-lg transition-all duration-300 hover:-translate-y-2 h-full relative">
-            <!-- Featured Badge -->
+          <div class="service-card-featured relative h-full min-h-[320px]">
+            <!-- Full Background Image -->
+            <img 
+              src="/images/traning-2-high.webp" 
+              alt="Paramotor training" 
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-earth-900 via-earth-900/70 to-earth-900/30"></div>
+            
+            <!-- Top Badge -->
             <div class="absolute top-4 right-4 z-10">
               <span class="inline-block px-3 py-1 bg-rust-500 text-cream-50 text-xs font-bold rounded-full">
                 2026 Classes Open
               </span>
             </div>
             
-            <!-- Image -->
-            <div class="h-56 overflow-hidden relative">
-              <img 
-                src="/images/traning-2-high.webp" 
-                alt="Paramotor training" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-earth-900/60 to-transparent"></div>
-              <div class="absolute bottom-4 left-4">
-                <span class="inline-block px-3 py-1 bg-rust-500 text-cream-50 text-xs font-semibold rounded-full">
-                  Beginner & Advanced
-                </span>
-              </div>
-            </div>
-            
-            <!-- Content -->
-            <div class="p-6">
-              <div class="flex items-start justify-between mb-3">
-                <h3 class="text-xl font-bold text-cream-50">Paramotor Training</h3>
-                <div class="text-2xl font-bold text-rust-400">$3,000</div>
-              </div>
-              
-              <p class="text-cream-300 mb-4">
-                Become a confident, certified pilot with our comprehensive 10-14 day program. All equipment included.
+            <!-- Content Overlay -->
+            <div class="absolute inset-0 p-6 flex flex-col justify-end">
+              <span class="inline-block px-3 py-1 bg-cream-50/20 backdrop-blur-sm text-cream-50 text-xs font-semibold rounded-full w-fit mb-3">
+                Beginner & Advanced
+              </span>
+              <h3 class="text-2xl font-bold text-cream-50 mb-2">Paramotor Training</h3>
+              <p class="text-cream-200 text-sm mb-4">
+                Become a certified pilot with our 10-14 day program. All equipment included.
               </p>
               
-              <div class="flex items-center text-rust-400 font-semibold group-hover:gap-3 transition-all">
-                View 2026 Schedule
-                <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+              <div class="flex items-center justify-between">
+                <div class="text-3xl font-bold text-rust-400">$3,000</div>
+                <div class="flex items-center text-cream-50 font-semibold">
+                  View Schedule
+                  <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -102,7 +94,7 @@
       </div>
       
       <!-- Club Membership Teaser -->
-      <div class="bg-earth-800/50 rounded-rustic-lg border border-earth-700 p-8 text-center max-w-3xl mx-auto">
+      <div class="bg-earth-800/50 rounded-2xl border border-earth-700 p-8 text-center max-w-3xl mx-auto">
         <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
           <div class="w-16 h-16 rounded-full bg-forest-500/20 flex items-center justify-center flex-shrink-0">
             <svg class="w-8 h-8 text-forest-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +107,7 @@
               Access to the field, events, demo gear, and a community of fellow pilots.
             </p>
           </div>
-          <a href="#community" class="btn-secondary whitespace-nowrap flex-shrink-0">
+          <a href="#community" class="btn-forest whitespace-nowrap flex-shrink-0">
             Learn More
           </a>
         </div>

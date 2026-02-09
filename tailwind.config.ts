@@ -85,7 +85,8 @@ export default {
         'heading': ['2rem', { lineHeight: '1.3', fontWeight: '600' }],
       },
       borderRadius: {
-        'rustic': '4px',
+        'rustic': '8px',
+        'rustic-lg': '16px',
       },
       boxShadow: {
         'rustic': '0 2px 8px rgba(45, 35, 24, 0.12)',
