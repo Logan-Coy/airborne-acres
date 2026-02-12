@@ -1,7 +1,9 @@
 <template>
   <header 
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    :class="scrolled ? 'bg-earth-800 shadow-rustic-lg' : 'bg-transparent'"
+    :class="[
+      scrolled ? 'bg-earth-800 shadow-rustic-lg' : (mobileMenuOpen ? 'bg-earth-800/95 backdrop-blur-md' : 'bg-transparent')
+    ]"
   >
     <div class="section-container">
       <div 
@@ -46,59 +48,87 @@
         <!-- Mobile Menu Button -->
         <button 
           @click="mobileMenuOpen = !mobileMenuOpen" 
-          class="md:hidden p-2 text-cream-50"
+          class="md:hidden relative w-10 h-10 flex items-center justify-center focus:outline-none z-50"
+          aria-label="Toggle Menu"
         >
-          <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <div class="flex flex-col gap-1.5 w-6 items-center justify-center">
+            <span 
+              class="h-0.5 bg-cream-50 rounded-full transition-all duration-300 ease-in-out origin-center"
+              :class="mobileMenuOpen ? 'w-6 rotate-45 translate-y-2' : 'w-6'"
+            ></span>
+            <span 
+              class="h-0.5 bg-cream-50 rounded-full transition-all duration-300 ease-in-out"
+              :class="mobileMenuOpen ? 'w-0 opacity-0' : 'w-6'"
+            ></span>
+            <span 
+              class="h-0.5 bg-cream-50 rounded-full transition-all duration-300 ease-in-out origin-center"
+              :class="mobileMenuOpen ? 'w-6 -rotate-45 -translate-y-2' : 'w-6'"
+            ></span>
+          </div>
         </button>
       </div>
     </div>
     
     <!-- Mobile Menu -->
-    <Transition
-      enter-active-class="transition-all duration-300 ease-out"
-      enter-from-class="opacity-0 -translate-y-4"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition-all duration-200 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-4"
-    >
-      <div v-if="mobileMenuOpen" class="md:hidden bg-earth-800 border-t border-earth-700">
-        <nav class="section-container py-6 flex flex-col gap-4">
+    <Transition name="nav-slide">
+      <div v-if="mobileMenuOpen" class="md:hidden border-t border-earth-700 overflow-hidden shadow-2xl">
+        <nav class="section-container py-8 flex flex-col gap-6 items-center">
           <NuxtLink 
-            to="/about" 
+            v-for="(link, i) in [
+              { to: '/about', text: 'About Us', color: 'earth-400' },
+              { to: '/tandem', text: 'Discovery', color: 'sky-400' },
+              { to: '/training', text: 'Training', color: 'rust-400' },
+              { to: '/#community', text: 'Community', color: 'forest-400' }
+            ]"
+            :key="i"
+            :to="link.to" 
             @click="mobileMenuOpen = false" 
-            class="font-medium py-2 transition-colors"
-            :class="isActive('/about') ? 'text-cream-50 underline underline-offset-4 decoration-2 decoration-earth-400' : 'text-cream-200 hover:text-cream-50'"
-          >About Us</NuxtLink>
-          <NuxtLink 
-            to="/tandem" 
-            @click="mobileMenuOpen = false" 
-            class="font-medium py-2 transition-colors"
-            :class="isActive('/tandem') ? 'text-cream-50 underline underline-offset-4 decoration-2 decoration-sky-400' : 'text-cream-200 hover:text-cream-50'"
-          >Discovery</NuxtLink>
-          <NuxtLink 
-            to="/training" 
-            @click="mobileMenuOpen = false" 
-            class="font-medium py-2 transition-colors"
-            :class="isActive('/training') ? 'text-cream-50 underline underline-offset-4 decoration-2 decoration-rust-400' : 'text-cream-200 hover:text-cream-50'"
-          >Training</NuxtLink>
-          <NuxtLink 
-            to="/#community" 
-            @click="mobileMenuOpen = false" 
-            class="font-medium py-2 transition-colors"
-            :class="route.hash === '#community' ? 'text-cream-50 underline underline-offset-4 decoration-2 decoration-forest-400' : 'text-cream-200 hover:text-cream-50'"
-          >Community</NuxtLink>
-          <a href="#classes" @click="mobileMenuOpen = false" class="btn-secondary text-center mt-2">Book Now</a>
+            class="nav-link font-medium py-1 transition-all duration-300 text-lg hover:tracking-wide w-full text-center"
+            :class="[
+              isActive(link.to) ? `text-cream-50 underline underline-offset-8 decoration-2 decoration-${link.color}` : 'text-cream-200 hover:text-cream-50',
+              `nav-link-item-${i}`
+            ]"
+          >{{ link.text }}</NuxtLink>
+          
+          <div class="flex justify-center mt-4 nav-link-item-4 w-full">
+            <a href="#classes" @click="mobileMenuOpen = false" class="btn-secondary !px-10 !py-4 shadow-earth-700/50">Book Now</a>
+          </div>
         </nav>
       </div>
     </Transition>
   </header>
 </template>
+
+<style scoped>
+.nav-slide-enter-active,
+.nav-slide-leave-active {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 500px;
+}
+
+.nav-slide-enter-from,
+.nav-slide-leave-to {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* Staggered entrance for links */
+.nav-slide-enter-active .nav-link-item-0 { transition-delay: 0.1s; }
+.nav-slide-enter-active .nav-link-item-1 { transition-delay: 0.15s; }
+.nav-slide-enter-active .nav-link-item-2 { transition-delay: 0.2s; }
+.nav-slide-enter-active .nav-link-item-3 { transition-delay: 0.25s; }
+.nav-slide-enter-active .nav-link-item-4 { transition-delay: 0.3s; }
+
+.nav-link {
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  @apply text-cream-50;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+</style>
 
 <script setup lang="ts">
 const scrolled = ref(false)

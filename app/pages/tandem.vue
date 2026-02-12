@@ -10,7 +10,7 @@
         />
         <div class="absolute inset-0 bg-gradient-to-b from-earth-900/60 via-earth-900/40 to-earth-900"></div>
       </div>
-      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto pt-48 pb-12 md:pt-0 md:pb-0">
         <span class="inline-block px-4 py-2 bg-sky-500 text-cream-50 text-sm font-semibold rounded-full mb-6">
           No Experience Required
         </span>
@@ -20,7 +20,7 @@
         <p class="text-xl md:text-2xl text-cream-200 mb-8 max-w-2xl mx-auto">
           Experience the thrill of powered paragliding with a certified instructor — your first step into the world of flight
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a href="#book" class="btn-sky-secondary">
             Book Your Flight — $200
           </a>
@@ -304,9 +304,11 @@
             <div class="text-5xl font-bold text-sky-400 mb-2">$200</div>
             <p class="text-cream-300 mb-6">per person • Group discounts available</p>
             
-            <a href="mailto:info@airborneacres.com?subject=Tandem Discovery Flight Booking" class="btn-sky-secondary w-full block mb-4">
-              Book Now
-            </a>
+            <div class="flex justify-center mb-4">
+              <a href="mailto:info@airborneacres.com?subject=Tandem Discovery Flight Booking" class="btn-sky-secondary">
+                Book Now
+              </a>
+            </div>
             <p class="text-cream-400 text-sm">Or call/text to schedule your flight</p>
           </div>
           

@@ -28,7 +28,7 @@
     </div>
     
     <!-- Content -->
-    <div class="relative z-10 section-container text-center pt-24">
+    <div class="relative z-10 section-container text-center pt-48 md:pt-24 pb-12">
       <div class="max-w-3xl mx-auto">
         <!-- Badge -->
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-rustic bg-cream-50/10 border border-cream-100/20 mb-8 backdrop-blur-sm">
@@ -46,7 +46,7 @@
         </p>
         
         <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a :href="content?.cta_link || '#classes'" class="btn-primary group">
             <span>{{ content?.cta_text || 'Start Your Pilot Journey' }}</span>
             <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -47,13 +47,15 @@
             </ul>
             
             <!-- CTA -->
-            <button 
-              :class="pkg.featured 
-                ? 'btn-primary w-full' 
-                : 'btn-secondary w-full'"
-            >
-              Get Started
-            </button>
+            <div class="flex justify-center">
+              <button 
+                :class="pkg.featured 
+                  ? 'btn-primary' 
+                  : 'btn-secondary'"
+              >
+                Get Started
+              </button>
+            </div>
           </div>
         </div>
       </div>

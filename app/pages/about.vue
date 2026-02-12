@@ -10,7 +10,7 @@
         />
         <div class="absolute inset-0 bg-gradient-to-b from-earth-900/70 via-earth-900/50 to-earth-900/80"></div>
       </div>
-      <div class="relative z-10 text-center px-6">
+      <div class="relative z-10 text-center px-6 pt-48 pb-12 md:pt-0 md:pb-0">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-cream-50 mb-4">
           About Airborne Acres
         </h1>
@@ -211,7 +211,7 @@
           <p class="text-cream-300 text-lg mb-8">
             Whether you're looking to learn, fly, or just hang out with fellow pilots, Airborne Acres is the place to be.
           </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <NuxtLink to="/tandem" class="btn-primary">
               Book a Discovery Flight
             </NuxtLink>

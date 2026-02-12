@@ -10,7 +10,7 @@
         />
         <div class="absolute inset-0 bg-gradient-to-b from-earth-900/60 via-earth-900/40 to-earth-900"></div>
       </div>
-      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto pt-48 pb-12 md:pt-0 md:pb-0">
         <span class="inline-block px-4 py-2 bg-rust-500 text-cream-50 text-sm font-semibold rounded-full mb-6">
           2026 Classes Now Open
         </span>
@@ -20,7 +20,7 @@
         <p class="text-xl md:text-2xl text-cream-200 mb-8 max-w-2xl mx-auto">
           Become a confident, certified paramotor pilot with our comprehensive training program
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a href="#schedule" class="btn-rust-secondary">
             View 2026 Schedule
           </a>
@@ -328,9 +328,11 @@
             <p class="text-cream-300 mb-2">All-inclusive training program</p>
             <p class="text-cream-400 text-sm mb-6">$1,000 deposit to reserve • Only 6 classes per year</p>
             
-            <a href="mailto:info@airborneacres.com?subject=Training Class Inquiry" class="btn-rust-secondary w-full block mb-4">
-              Reserve Your Spot
-            </a>
+            <div class="flex justify-center mb-4">
+              <a href="mailto:info@airborneacres.com?subject=Training Class Inquiry" class="btn-rust-secondary">
+                Reserve Your Spot
+              </a>
+            </div>
             <p class="text-cream-400 text-sm">Questions? Reach out — we're happy to help</p>
           </div>
           
